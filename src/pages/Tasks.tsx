@@ -2,12 +2,9 @@ import { useEffect, useState } from "react";
 import {
   CheckCircle2,
   Circle,
-  Clock,
   Plus,
   Calendar as CalendarIcon,
   Filter,
-  MoreHorizontal,
-  ChevronDown,
   ListTodo,
   Loader2,
   Trash2,
