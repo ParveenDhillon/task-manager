@@ -10,25 +10,26 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+// Middleware
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("Team Task Manager API Running 🚀");
-});
-
-// routes
+// Routes
 app.use("/api", authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/projects", projectRoutes);
 
-// CRITICAL FIX: catch startup errors
-const PORT = process.env.PORT;
-
-try {
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on port ${PORT}`);
+// Health route (IMPORTANT for Railway)
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    message: "Team Task Manager API Running 🚀"
   });
-} catch (err) {
-  console.error("Server failed to start:", err);
-}
+});
+
+// CRITICAL FIX: PORT safety
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
