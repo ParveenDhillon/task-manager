@@ -10,23 +10,25 @@ dotenv.config();
 
 const app = express();
 
-// 🔐 Middlewares
 app.use(cors());
 app.use(express.json());
 
-// 🔑 Routes
-app.use("/api", authRoutes);           // /signup, /login
-app.use("/api/tasks", taskRoutes);     // tasks CRUD
-app.use("/api/projects", projectRoutes); // projects CRUD
-
-// 🧪 Health check
 app.get("/", (req, res) => {
   res.send("Team Task Manager API Running 🚀");
 });
 
-// 🚀 Start server
-const PORT = process.env.PORT || 5000;
+// routes
+app.use("/api", authRoutes);
+app.use("/api/tasks", taskRoutes);
+app.use("/api/projects", projectRoutes);
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// CRITICAL FIX: catch startup errors
+const PORT = process.env.PORT;
+
+try {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+} catch (err) {
+  console.error("Server failed to start:", err);
+}
